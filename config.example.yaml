@@ -1,0 +1,96 @@
+# Context Custodians - Example Configuration
+# This is an example configuration file for Context Custodians
+# Copy this to .vmw/config.yaml and customize for your project
+
+version: '0.1.0'
+workspace: '/workspace'  # Mount point in container, or project root locally
+monitoring:
+  enabled: true
+  interval_seconds: 300  # Check for changes every 5 minutes
+  watched_files:
+    # Core project files
+    - 'README.md'
+    - 'pyproject.toml'
+    - 'setup.py'
+    - 'requirements.txt'
+    - 'docker-compose.yml'
+    - 'Dockerfile'
+
+    # AI Assistant context files
+    - '.github/copilot-instructions.md'
+    - '.cursorrules'
+    - '.windsurfrules'
+
+    # Configuration files
+    - 'config.yaml'
+    - 'settings.json'
+    - '.env.example'
+
+    # Documentation
+    - 'docs/**/*.md'
+    - 'CHANGELOG.md'
+    - 'CONTRIBUTING.md'
+
+  ignored_patterns:
+    - '*.log'
+    - '*.tmp'
+    - '__pycache__/*'
+    - '.git/*'
+    - 'node_modules/*'
+    - '*.pyc'
+    - '.pytest_cache/*'
+    - 'build/*'
+    - 'dist/*'
+
+agents:
+  file_watcher:
+    enabled: true
+    hash_algorithm: 'sha256'  # Options: sha256, md5
+    follow_symlinks: false
+
+  vital_extractor:
+    enabled: true
+    max_file_size_mb: 10  # Skip files larger than 10MB
+    supported_extensions:
+      - '.md'
+      - '.txt'
+      - '.py'
+      - '.js'
+      - '.ts'
+      - '.json'
+      - '.yaml'
+      - '.yml'
+      - '.toml'
+      - '.ini'
+      - '.cfg'
+
+  context_updater:
+    enabled: true
+    max_context_size_mb: 5  # Limit context file size
+    backup_old_versions: true
+    backup_count: 5
+
+  health_monitor:
+    enabled: true
+    memory_threshold_mb: 100
+    cpu_threshold_percent: 50
+    disk_threshold_percent: 90
+
+  coordinator:
+    enabled: true
+    max_concurrent_operations: 3
+    operation_timeout_seconds: 30
+
+output:
+  context_file: 'ALWAYS_AVAILABLE_CONTEXT.md'
+  vital_updates_file: 'VITAL_UPDATES.md'
+  log_file: 'agent_logs.json'
+  enable_console_logging: true
+  log_level: 'INFO'  # Options: DEBUG, INFO, WARNING, ERROR
+
+# Advanced configuration
+advanced:
+  enable_performance_metrics: true
+  enable_detailed_logging: false
+  custom_extractors: []  # Future: custom extraction plugins
+  notification_webhooks: []  # Future: webhook notifications

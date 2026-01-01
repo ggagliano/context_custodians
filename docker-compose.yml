@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  context-custodians:
+    build: .
+    container_name: context-custodians
+    volumes:
+      - .:/workspace:rw
+    environment:
+      - VMW_WORKSPACE=/workspace
+      - VMW_CONFIG_DIR=/workspace/.vmw
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "vmw", "status", "--json"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - context-network
+
+networks:
+  context-network:
+    driver: bridge
