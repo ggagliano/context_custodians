@@ -5,7 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0] - 2025-01-XX
+## [0.1.1] - 2026-01-01
+
+### Fixed
+- **Critical**: Added missing `vmw/core/__init__.py` file that was causing `ModuleNotFoundError` during installation
+- Fixed package structure to include all required `__init__.py` files for proper Python package installation
+
+## [0.1.0] - 2026-01-01
 
 ### Added
 - Initial release of Context Custodians (Vitruvyan Memory Warden)
