@@ -15,7 +15,7 @@ with open("requirements.txt", "r", encoding="utf-8") as fh:
 
 setup(
     name="context-custodians",
-    version="0.1.0",
+    version="0.1.1",
     author="Vitruvyan AI Team",
     author_email="team@vitruvyan.ai",
     description="Multi-agent context monitoring system for AI assistants",
